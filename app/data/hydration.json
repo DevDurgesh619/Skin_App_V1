@@ -1,0 +1,26 @@
+{
+    "algorithm_tech_name": "Hydration",
+    "image_type": "selfie",
+    "area_results": [
+        {
+            "area_name": "face",
+            "main_metric": {
+                "value": 50,
+                "widget_type": "bad_good_line",
+                "name": "Hydration Score",
+                "tech_name": "hydration_score",
+                "widget_meta": null
+            },
+            "sub_metrics": [
+                {
+                    "value": "Mild Dehydration",
+                    "widget_type": "category",
+                    "name": "Hydration Level",
+                    "tech_name": "hydration_level",
+                    "widget_meta": null
+                }
+            ]
+        }
+    ],
+    "masks_restored": []
+}

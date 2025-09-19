@@ -1,0 +1,55 @@
+// File Path: prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// User and Role models for authentication
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id             String           @id @default(uuid())
+  email          String           @unique
+  hashedPassword String
+  role           Role
+  createdAt      DateTime         @default(now())
+  submissions    UserSubmission[]
+}
+
+// Tracks the state of a user's submission
+enum SubmissionStatus {
+  AWAITING_ANSWERS
+  PENDING_EXPERT_REVIEW
+  COMPLETED
+}
+
+model UserSubmission {
+  id                      String           @id @default(uuid())
+  status                  SubmissionStatus @default(AWAITING_ANSWERS)
+
+  // Data from the 3rd party AI scan
+  aiScanResponse          Json?
+
+  // Data from the user's questionnaire
+  dynamicQuestionAnswers  Json? // Stores answers to questions like Q101, Q205
+  checklistAnswers        Json? // Stores answers from the mandatory checkboxes
+  userPriorities          Json? // Stores user's top concerns, e.g., ["acne", "hydration"]
+
+  v1Recommendations       Json?
+  // The final ground truth set by an expert
+  groundTruthScores       Json?
+
+  createdAt               DateTime         @default(now())
+  updatedAt               DateTime         @updatedAt
+
+  authorId                String
+  author                  User             @relation(fields: [authorId], references: [id])
+}

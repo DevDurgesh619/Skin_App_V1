@@ -1,0 +1,33 @@
+{
+    "algorithm_tech_name": "pigmentation",
+    "image_type": "selfie",
+    "area_results": [
+        {
+            "area_name": "face",
+            "main_metric": {
+                "value": 95,
+                "widget_type": "bad_good_line",
+                "name": "Pigmentation score",
+                "tech_name": "pigmentation_score",
+                "widget_meta": null
+            },
+            "sub_metrics": [
+                {
+                    "value": 12,
+                    "widget_type": "numeric",
+                    "name": "Number of pigmentation spots",
+                    "tech_name": "number_of_regions",
+                    "widget_meta": null
+                },
+                {
+                    "value": 9,
+                    "widget_type": "density",
+                    "name": "Average size of pigmentation spots",
+                    "tech_name": "average_region_size",
+                    "widget_meta": null
+                }
+            ]
+        }
+    ],
+    "masks_restored": []
+}
